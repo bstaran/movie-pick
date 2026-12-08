@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <linearGradient id="noirBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090414" />
+      <stop offset="50%" stop-color="#1e0b36" />
+      <stop offset="100%" stop-color="#050b18" />
+    </linearGradient>
+    <radialGradient id="magentaGlow" cx="25%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#noirBg)" />
+  <rect width="600" height="900" fill="url(#magentaGlow)" />
+  <rect width="600" height="900" fill="url(#cyanGlow)" />
+
+  <!-- Futuristic Alley Towers -->
+  <g fill="#060814" opacity="0.9">
+    <rect x="0" y="130" width="130" height="470" />
+    <rect x="470" y="110" width="130" height="490" />
+    <rect x="130" y="210" width="70" height="390" opacity="0.65" />
+    <rect x="400" y="190" width="70" height="410" opacity="0.65" />
+  </g>
+
+  <!-- Vertical Neon Bars -->
+  <rect x="116" y="190" width="6" height="250" rx="3" fill="#f472b6" />
+  <rect x="478" y="160" width="6" height="270" rx="3" fill="#22d3ee" />
+  <rect x="184" y="260" width="4" height="140" rx="2" fill="#e879f9" opacity="0.7" />
+  <rect x="412" y="240" width="4" height="160" rx="2" fill="#38bdf8" opacity="0.7" />
+
+  <!-- Holographic Archive Disk -->
+  <g transform="translate(300 370)">
+    <circle cx="0" cy="0" r="88" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity="0.85" />
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#f472b6" stroke-width="1.5" stroke-dasharray="10 6" />
+    <circle cx="0" cy="0" r="22" fill="#22d3ee" fill-opacity="0.2" stroke="#a5f3fc" stroke-width="1.5" />
+  </g>
+
+  <!-- Rain Streaks -->
+  <g stroke="#e2e8f0" stroke-opacity="0.18" stroke-width="1">
+    <line x1="180" y1="80" x2="165" y2="180" />
+    <line x1="260" y1="120" x2="245" y2="230" />
+    <line x1="350" y1="90" x2="335" y2="200" />
+    <line x1="420" y1="150" x2="405" y2="260" />
+    <line x1="220" y1="440" x2="205" y2="550" />
+    <line x1="390" y1="450" x2="375" y2="560" />
+  </g>
+
+  <text x="300" y="102" text-anchor="middle" fill="#f472b6" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="6">CYBER THRILLER</text>
+  <text x="300" y="718" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="5">네온 아카이브</text>
+  <text x="300" y="762" text-anchor="middle" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="7">NEON ARCHIVE</text>
+  <text x="300" y="838" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12" letter-spacing="3">지워진 기억은 빗속의 네온 아래 살아 있다</text>
+</svg>

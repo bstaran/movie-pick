@@ -4,9 +4,18 @@ import { getStatusBadgeStyle } from "../utils/movie";
 type HeaderProps = {
   movieTitle: string;
   status: ShowStatus;
+  favoriteCount: number;
+  isFavoritesActive: boolean;
+  onFavoritesClick: () => void;
 };
 
-export default function Header({ movieTitle, status }: HeaderProps) {
+export default function Header({
+  movieTitle,
+  status,
+  favoriteCount,
+  isFavoritesActive,
+  onFavoritesClick,
+}: HeaderProps) {
   const statusStyle = getStatusBadgeStyle(status);
 
   return (
@@ -49,6 +58,18 @@ export default function Header({ movieTitle, status }: HeaderProps) {
           >
             {status}
           </span>
+          <button
+            type="button"
+            aria-pressed={isFavoritesActive}
+            onClick={onFavoritesClick}
+            className={`rounded-full border px-3 py-1 text-xs font-semibold ${
+              isFavoritesActive
+                ? "border-cyan-400/30 bg-cyan-400 text-slate-950"
+                : "border-slate-600 bg-slate-800 text-slate-200"
+            }`}
+          >
+            찜 ({favoriteCount})
+          </button>
         </div>
       </div>
     </header>

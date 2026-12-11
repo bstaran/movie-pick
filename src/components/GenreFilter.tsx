@@ -20,16 +20,17 @@ export default function GenreFilter({
   onGenreChange,
 }: GenreFilterProps) {
   return (
-    <div>
+    <div className="flex flex-wrap gap-2">
       {GENRES.map((genreOption) => (
         <button
           key={genreOption}
           type="button"
+          aria-pressed={genre === genreOption}
           onClick={() => onGenreChange(genreOption)}
           className={
             genre === genreOption
-              ? "bg-cyan-400 text-slate-950"
-              : "bg-slate-800 text-slate-200"
+              ? "rounded-full border border-cyan-400/30 bg-cyan-400 px-4 py-2 text-sm font-semibold text-slate-950 transition-colors"
+              : "rounded-full border border-slate-700 bg-slate-800/60 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-600 hover:bg-slate-800 hover:text-white"
           }
         >
           {genreOption}

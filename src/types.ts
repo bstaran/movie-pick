@@ -4,6 +4,10 @@ export type AgeRating = "전체" | "12세" | "15세" | "청불";
 
 export type ShowStatus = "상영중" | "개봉예정" | "상영종료";
 
+export type LoadStatus = "loading" | "success" | "error";
+
+export type ViewMode = "list" | "detail";
+
 export type CastMember = {
   id: number;
   name: string;
@@ -21,6 +25,12 @@ export type Review = {
   date: string;
   comment: string;
   isVerified: boolean;
+};
+
+export type ReviewInput = {
+  author: string;
+  rating: number;
+  comment: string;
 };
 
 export type Movie = {

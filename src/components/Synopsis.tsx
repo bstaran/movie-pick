@@ -28,28 +28,21 @@ export default function Synopsis({
         {synopsis}
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-          <p className="text-xs font-semibold text-cyan-300">관람 포인트 01</p>
-          <p className="mt-2 text-sm leading-6 text-slate-300">
-            {highlights[0]}
-          </p>
+      {highlights.length > 0 && (
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {highlights.map((highlight, index) => (
+            <div
+              key={`${index}-${highlight}`}
+              className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4"
+            >
+              <p className="text-xs font-semibold text-cyan-300">
+                관람 포인트 {String(index + 1).padStart(2, "0")}
+              </p>
+              <p className="mt-2 text-sm leading-6 text-slate-300">{highlight}</p>
+            </div>
+          ))}
         </div>
-
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-          <p className="text-xs font-semibold text-cyan-300">관람 포인트 02</p>
-          <p className="mt-2 text-sm leading-6 text-slate-300">
-            {highlights[1]}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
-          <p className="text-xs font-semibold text-cyan-300">관람 포인트 03</p>
-          <p className="mt-2 text-sm leading-6 text-slate-300">
-            {highlights[2]}
-          </p>
-        </div>
-      </div>
+      )}
     </section>
   );
 }

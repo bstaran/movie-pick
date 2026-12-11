@@ -49,12 +49,14 @@ export default function MovieInfo({ movie }: MovieInfoProps) {
             >
               {movie.ageRating} 관람가
             </span>
-            <span className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200">
-              {movie.genres[0]}
-            </span>
-            <span className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200">
-              {movie.genres[1]}
-            </span>
+            {movie.genres.map((genre) => (
+              <span
+                key={genre}
+                className="rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-200"
+              >
+                {genre}
+              </span>
+            ))}
           </div>
 
           <div>

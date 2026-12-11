@@ -3,13 +3,26 @@ import { calculateAverageRating } from "../utils/movie";
 
 type MovieCardProps = {
   movie: Movie;
+  onSelectMovie: (id: number) => void;
 };
 
-export default function MovieCard({ movie }: MovieCardProps) {
+export default function MovieCard({ movie, onSelectMovie }: MovieCardProps) {
   const averageRating = calculateAverageRating(movie.reviews);
 
   return (
-    <article>
+    <article
+      role="button"
+      tabIndex={0}
+      aria-label={`${movie.title} 상세 보기`}
+      onClick={() => onSelectMovie(movie.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelectMovie(movie.id);
+        }
+      }}
+      className="cursor-pointer"
+    >
       <div>
         <p>{movie.englishTitle}</p>
       </div>

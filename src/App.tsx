@@ -14,6 +14,7 @@ import type { Genre, LoadStatus, Movie } from "./types";
 
 export default function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [loadStatus, setLoadStatus] = useState<LoadStatus>("loading");
   const [keyword, setKeyword] = useState<string>("");
   const [genre, setGenre] = useState<Genre | "전체">("전체");
@@ -75,31 +76,51 @@ export default function App() {
     return <div>영화 데이터가 없습니다.</div>;
   }
 
-  const recommendedMovies = movies.slice(1);
+  const selectedMovie = movies.find((movie) => movie.id === selectedId);
+  const headerMovie = selectedMovie ?? mainMovie;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      <Header movieTitle={mainMovie.title} status={mainMovie.status} />
+      <Header movieTitle={headerMovie.title} status={headerMovie.status} />
 
       <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-        <SearchBar keyword={keyword} onKeywordChange={setKeyword} />
-        <GenreFilter genre={genre} onGenreChange={setGenre} />
-
-        {visibleMovies.length === 0 ? (
-          <p>검색 결과가 없습니다.</p>
+        {selectedMovie ? (
+          <>
+            <button type="button" onClick={() => setSelectedId(null)}>
+              목록으로
+            </button>
+            <MovieInfo movie={selectedMovie} />
+            <Synopsis
+              tagline={selectedMovie.tagline}
+              synopsis={selectedMovie.synopsis}
+              highlights={selectedMovie.highlights}
+            />
+            <CastList cast={selectedMovie.cast} />
+            <ReviewList reviews={selectedMovie.reviews} />
+            <RecommendedMovies
+              movies={movies.filter((movie) => movie.id !== selectedMovie.id)}
+              onSelectMovie={setSelectedId}
+            />
+          </>
+        ) : selectedId !== null ? (
+          <div>
+            <p>선택한 영화를 찾을 수 없습니다.</p>
+            <button type="button" onClick={() => setSelectedId(null)}>
+              목록으로
+            </button>
+          </div>
         ) : (
-          <MovieList movies={visibleMovies} />
+          <>
+            <SearchBar keyword={keyword} onKeywordChange={setKeyword} />
+            <GenreFilter genre={genre} onGenreChange={setGenre} />
+
+            {visibleMovies.length === 0 ? (
+              <p>검색 결과가 없습니다.</p>
+            ) : (
+              <MovieList movies={visibleMovies} onSelectMovie={setSelectedId} />
+            )}
+          </>
         )}
-        <MovieList movies={movies} />
-        <MovieInfo movie={mainMovie} />
-        <Synopsis
-          tagline={mainMovie.tagline}
-          synopsis={mainMovie.synopsis}
-          highlights={mainMovie.highlights}
-        />
-        <CastList cast={mainMovie.cast} />
-        <ReviewList reviews={mainMovie.reviews} />
-        <RecommendedMovies movies={recommendedMovies} />
       </main>
 
       <Footer />

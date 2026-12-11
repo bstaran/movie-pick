@@ -5,13 +5,30 @@ import MovieInfo from "./components/MovieInfo";
 import RecommendedMovies from "./components/RecommendedMovies";
 import ReviewList from "./components/ReviewList";
 import Synopsis from "./components/Synopsis";
+import MovieList from "./components/MovieList";
+import SearchBar from "./components/SearchBar";
+import GenreFilter from "./components/GenreFilter";
 
 import { useEffect, useState } from "react";
-import type { LoadStatus, Movie } from "./types";
+import type { Genre, LoadStatus, Movie } from "./types";
 
 export default function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loadStatus, setLoadStatus] = useState<LoadStatus>("loading");
+  const [keyword, setKeyword] = useState<string>("");
+  const [genre, setGenre] = useState<Genre | "전체">("전체");
+
+  const normalizedKeyword = keyword.trim().toLowerCase();
+
+  const visibleMovies = movies.filter((movie) => {
+    const matchesKeyword =
+      movie.title.toLowerCase().includes(normalizedKeyword) ||
+      movie.englishTitle.toLowerCase().includes(normalizedKeyword);
+
+    const matchesGenre = genre === "전체" || movie.genres.includes(genre);
+
+    return matchesKeyword && matchesGenre;
+  });
 
   const loadMovies = async () => {
     try {
@@ -65,6 +82,15 @@ export default function App() {
       <Header movieTitle={mainMovie.title} status={mainMovie.status} />
 
       <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <SearchBar keyword={keyword} onKeywordChange={setKeyword} />
+        <GenreFilter genre={genre} onGenreChange={setGenre} />
+
+        {visibleMovies.length === 0 ? (
+          <p>검색 결과가 없습니다.</p>
+        ) : (
+          <MovieList movies={visibleMovies} />
+        )}
+        <MovieList movies={movies} />
         <MovieInfo movie={mainMovie} />
         <Synopsis
           tagline={mainMovie.tagline}
